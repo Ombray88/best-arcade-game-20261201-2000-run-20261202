@@ -3,8 +3,8 @@ export const CONFIG = {
   height: 640,
   initialLives: 3,
   maxLight: 100,
-  lightDrainRate: 3.2, // light units per second
-  emberRestore: 22,
+  lightDrainRate: 2.2, // light units per second (reduced for better survivability)
+  emberRestore: 28,     // increased restore
   emberScore: 10,
   nearMissScore: 5,
   nearMissDistance: 55, // pixels distance for near-miss

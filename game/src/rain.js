@@ -4,7 +4,7 @@ export class RainManager {
   constructor() {
     this.drops = [];
     this.spawnTimer = 0;
-    this.spawnInterval = 0.5; // seconds
+    this.spawnInterval = 0.75; // slower, sparser rain at wave 1
   }
 
   reset() {
@@ -14,14 +14,14 @@ export class RainManager {
 
   update(dt, wave, width, height, ferry, audio) {
     this.spawnTimer += dt;
-    const interval = Math.max(0.12, 0.5 - (wave - 1) * 0.07);
+    const interval = Math.max(0.12, 0.75 - (wave - 1) * 0.1);
 
     if (this.spawnTimer >= interval) {
       this.spawnTimer = 0;
       this.spawn(width, height, wave);
     }
 
-    const fallSpeed = 350 + (wave - 1) * 70; // pixels per second
+    const fallSpeed = 260 + (wave - 1) * 85; // slower wave 1 fall speed, scaling up with wave
 
     let hitOccurred = false;
     let nearMissOccurred = false;

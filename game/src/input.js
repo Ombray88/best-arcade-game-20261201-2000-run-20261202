@@ -42,7 +42,6 @@ export class InputHandler {
       this.mouse.x = (e.clientX - rect.left) * scaleX;
       this.mouse.y = (e.clientY - rect.top) * scaleY;
       this.mouse.active = true;
-      this.actionTriggered = true;
     });
 
     canvas.addEventListener('click', () => {

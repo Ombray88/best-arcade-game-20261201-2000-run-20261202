@@ -24,8 +24,21 @@ export class Renderer {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
+    // Quiet starfield / background fireflies
+    ctx.fillStyle = 'rgba(253, 224, 71, 0.6)';
+    for (let i = 0; i < 25; i++) {
+      const sx = (Math.sin(i * 123.45) * 10000) % w;
+      const sy = (Math.cos(i * 678.90) * 10000) % (h * 0.7);
+      const twinkle = 0.3 + Math.sin(this.time * 2 + i) * 0.3;
+      ctx.globalAlpha = twinkle;
+      ctx.beginPath();
+      ctx.arc(Math.abs(sx), Math.abs(sy), 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1.0;
+
     // Subtle river ripples / current lines
-    ctx.strokeStyle = 'rgba(30, 58, 138, 0.25)';
+    ctx.strokeStyle = 'rgba(30, 58, 138, 0.3)';
     ctx.lineWidth = 2;
     for (let i = 0; i < 6; i++) {
       ctx.beginPath();
@@ -108,14 +121,14 @@ export class Renderer {
 
   drawRain(drops) {
     const ctx = this.ctx;
-    ctx.strokeStyle = 'rgba(147, 197, 253, 0.65)';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(147, 197, 253, 0.85)';
+    ctx.lineWidth = 3;
     ctx.lineCap = 'round';
 
     for (const drop of drops) {
       ctx.beginPath();
       ctx.moveTo(drop.x, drop.y);
-      ctx.lineTo(drop.x + drop.vx * 0.05, drop.y + drop.length);
+      ctx.lineTo(drop.x + drop.vx * 0.05, drop.y + drop.length * 1.5);
       ctx.stroke();
     }
   }

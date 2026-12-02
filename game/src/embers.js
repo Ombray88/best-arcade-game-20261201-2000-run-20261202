@@ -4,7 +4,7 @@ export class EmberManager {
   constructor() {
     this.embers = [];
     this.spawnTimer = 0;
-    this.spawnInterval = 1.8; // seconds
+    this.spawnInterval = 1.1; // seconds (faster spawns)
   }
 
   reset() {
@@ -14,9 +14,9 @@ export class EmberManager {
 
   update(dt, wave, width, height) {
     this.spawnTimer += dt;
-    const interval = Math.max(0.6, this.spawnInterval - (wave - 1) * 0.15);
+    const interval = Math.max(0.4, this.spawnInterval - (wave - 1) * 0.12);
 
-    if (this.spawnTimer >= interval) {
+    if (this.spawnTimer >= interval && this.embers.length < 10) {
       this.spawnTimer = 0;
       this.spawn(width, height);
     }
