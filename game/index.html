@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ember Ferry — Make.fun Arcade</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #050814;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #game-container {
+      position: relative;
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #1e293b;
+    }
+    canvas {
+      display: block;
+      background: #090d1f;
+      cursor: crosshair;
+    }
+    .footer-ref {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #64748b;
+      letter-spacing: 0.5px;
+    }
+    .footer-ref a {
+      color: #f59e0b;
+      text-decoration: none;
+    }
+    .footer-ref a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="960" height="640"></canvas>
+  </div>
+  <div class="footer-ref">
+    Play more at <a href="https://make.fun/r/9w5z28cm" target="_blank">https://make.fun/r/9w5z28cm</a>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
